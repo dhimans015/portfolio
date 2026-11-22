@@ -105,9 +105,24 @@ export default function About() {
             href={credlyProfile}
             target="_blank"
             rel="noreferrer"
-            className="text-sm text-muted underline decoration-line-strong underline-offset-4 transition-colors hover:text-ink"
+            className="group inline-flex items-center gap-1.5 text-sm text-muted transition-colors hover:text-ink"
           >
-            Verify all badges on Credly ↗
+            <span className="underline decoration-line-strong underline-offset-4">
+              Verify all badges on Credly
+            </span>
+            <svg
+              aria-hidden="true"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.75"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              className="h-3.5 w-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+            >
+              <path d="M14 4h6v6M20 4 10 14" />
+              <path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6" />
+            </svg>
           </a>
         </p>
         <ul className={`${panel} mt-8 divide-y divide-line`}>

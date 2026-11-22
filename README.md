@@ -2,7 +2,7 @@
 
 Personal portfolio site, live at **https://saurabh99.vercel.app**.
 
-Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4, hosted on Vercel.
+Built with Next.js 16 (App Router), React 19 and Tailwind CSS v4, hosted on Vercel. Every push to `main` deploys to production automatically.
 
 ## Highlights
 

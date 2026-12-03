@@ -156,12 +156,12 @@ function Metrics({
   );
 }
 
-export function ProfileCard({ experienceLabel }: { experienceLabel: string }) {
+export function ProfileCard() {
   const fields: [string, string | string[]][] = [
     ["name", profile.name],
     ["role", profile.role],
     ["company", profile.company],
-    ["experience", experienceLabel],
+    ["experience", facts[1].value],
     ["stack", profile.stack],
     ["focus", facts[2].value],
     ["location", profile.location],

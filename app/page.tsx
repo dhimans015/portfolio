@@ -17,10 +17,7 @@ import {
   stagger,
 } from "./ui";
 
-const homeExperience = "6+ years";
-const homeIntro = profile.intro.replace(/\d+\+ years/, homeExperience);
-
-export const metadata: Metadata = pageMeta("/", undefined, homeIntro);
+export const metadata: Metadata = pageMeta("/");
 
 export default function Home() {
   return (
@@ -60,7 +57,7 @@ export default function Home() {
               {profile.headline}
             </h1>
             <p className="rise mt-6 max-w-xl text-lg leading-relaxed text-muted" style={stagger(2)}>
-              {homeIntro}
+              {profile.intro}
             </p>
             <div className="rise mt-8 flex flex-wrap items-center gap-3" style={stagger(3)}>
               <Link href="/resume" className={primaryButton}>
@@ -87,7 +84,7 @@ export default function Home() {
             </div>
           </div>
           <div className="rise min-w-0 lg:col-span-5" style={stagger(4)}>
-            <ProfileCard experienceLabel={homeExperience} />
+            <ProfileCard />
           </div>
         </div>
       </section>

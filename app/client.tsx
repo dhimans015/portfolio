@@ -5,6 +5,8 @@ import { usePathname } from "next/navigation";
 import { nav, profile } from "../content";
 import { Download, Menu, Moon, Sun } from "./icons";
 
+const menuNav = [...nav, ["Writing", "/writing"] as const];
+
 export function Header() {
   const path = usePathname();
   const isActive = (href: string) => path === href || path.startsWith(`${href}/`);
@@ -19,7 +21,7 @@ export function Header() {
           <span className="text-[15px] font-semibold tracking-tight">{profile.name}</span>
         </Link>
         <nav className="flex items-center gap-1">
-          {nav.map(([label, href]) => (
+          {menuNav.map(([label, href]) => (
             <Link
               key={href}
               href={href}
@@ -55,7 +57,7 @@ export function Header() {
         className="glass pointer-events-auto inset-x-3 top-[76px] bottom-auto m-0 h-auto w-auto rounded-panel p-2 text-ink md:hidden"
       >
         <nav className="flex flex-col">
-          {[...nav, ["Resume", "/resume"] as const].map(([label, href]) => (
+          {[...menuNav, ["Resume", "/resume"] as const].map(([label, href]) => (
             <Link
               key={href}
               href={href}

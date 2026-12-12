@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { experience, profile, projects, skills } from "../content";
 import { pageMeta } from "./seo";
+import { MotionPanel } from "./motion-panel";
 import s from "./portfolio.module.css";
 
 export const metadata: Metadata = pageMeta("/");
@@ -29,28 +30,14 @@ function Chapter({ id, number, label }: { id: string; number: string; label: str
   </div>;
 }
 
+const illustrations = ["cresi.svg", "finance.svg", "cms.svg"] as const;
+
 function WorkIllustration({ index }: { index: number }) {
-  return (
-    <figure className={`${s.diagram} ${[s.copper, s.blue, s.green][index]}`} aria-hidden="true">
-      <svg viewBox="0 0 460 230" fill="none">
-        {index === 0 ? <>
-          <path d="M45 114h68m82 0h77m-39 0V62h42m-42 52v53h42m100-105h38m-38 52h38m-38 53h38" stroke="currentColor" strokeOpacity=".45" strokeDasharray="4 5"/>
-          <path d="M116 87h79v54h-79zM275 44h100v36H275zM275 96h100v36H275zM275 149h100v36H275z" stroke="currentColor" strokeWidth="1.2"/>
-          <circle cx="45" cy="114" r="5" fill="currentColor"/><circle cx="233" cy="114" r="5" fill="currentColor"/>
-          <g fill="currentColor" textAnchor="middle"><text x="155" y="119">CQRS</text><text x="325" y="67">COMMAND</text><text x="325" y="119">QUERY</text><text x="325" y="172">EVENT</text></g>
-        </> : index === 1 ? <>
-          <path d="M67 65h114v99H67zM279 65h114v99H279zM181 99h98M181 130h98" stroke="currentColor" strokeWidth="1.2"/>
-          <path d="m270 94 9 5-9 5m-80 21-9 5 9 5M87 125h74m-74 12h63m149-12h74m-74 12h63" stroke="currentColor" strokeOpacity=".55"/>
-          <g fill="currentColor" textAnchor="middle"><text x="124" y="105">REST API</text><text x="336" y="105">SQL DATA</text></g>
-        </> : <>
-          <path d="M83 59h294v112H83zM83 81h294M173 81v90M192 104h72v44h-72zM281 104h75v44h-75z" stroke="currentColor" strokeWidth="1.2"/>
-          <path d="M99 68h4m7 0h4m7 0h4M101 106h50m-50 13h37m-37 13h44m-44 13h27" stroke="currentColor" strokeOpacity=".65"/>
-          <g fill="currentColor" textAnchor="middle"><text x="228" y="130">CMS</text><text x="319" y="130">PAGES</text></g>
-        </>}
-      </svg>
-      <figcaption><span>FIG. 0{index+1}</span><span>CONCEPT DIAGRAM</span></figcaption>
-    </figure>
-  );
+  return <figure className={s.projectArt}>
+    <Image src={`/portfolio-illustrations/${illustrations[index]}`} alt="" width={720} height={360}
+      sizes="(max-width: 700px) 100vw, 55vw" unoptimized />
+    <figcaption><span>FIG. 0{index+1}</span><span>CONCEPT ILLUSTRATION</span></figcaption>
+  </figure>;
 }
 
 export default function Home() {
@@ -58,7 +45,7 @@ export default function Home() {
     <div className={s.portfolio}>
       <section className={s.hero} id="intro" aria-labelledby="portfolio-title">
         <div className={s.heroCopy}>
-          <p className={s.kicker}><i/> Portfolio of {profile.name}</p>
+          <p className={s.kicker}><Image src={profile.photo} alt="" width={38} height={38}/> {profile.name} <span className={s.kickerDot}/> {profile.location}</p>
           <h1 id="portfolio-title">Software that<br className={s.heroBreak}/> <em>holds up.</em></h1>
           <p className={s.lead}>I build .NET services and Angular apps for real production environments. Currently an {profile.role} at <strong>{profile.company}</strong>, working on insurance data products.</p>
           <div className={s.actions}>
@@ -66,13 +53,8 @@ export default function Home() {
             <Link className={s.secondary} href="/resume">View résumé <Arrow outward/></Link>
           </div>
         </div>
-        <figure className={s.portrait}>
-          <div className={s.photo}>
-            <Image src={profile.photo} alt={profile.name} fill sizes="(max-width: 700px) 80vw, 330px" priority />
-            <span className={s.photoIndex} aria-hidden="true">SK / 01</span>
-          </div>
-          <figcaption><span>{profile.name}</span><span>{profile.location}</span></figcaption>
-        </figure>
+        <MotionPanel kind="hero" title="Systems in motion" index="01" autoStart
+          description="Abstract architectural forms assemble and route signals through a software system." />
       </section>
 
       <div className={s.indexRow}>
@@ -91,6 +73,15 @@ export default function Home() {
         <div className={s.heading}>
           <h2 id="work-title">Work in production.</h2>
           <Link className={s.textLink} href="/projects">Full project archive <Arrow outward/></Link>
+        </div>
+        <div className={s.workFeature}>
+          <MotionPanel kind="work" title="From request to response" index="02"
+            description="An illustrated software request passes through service and data layers and returns a response." />
+          <div className={s.workFeatureCopy}>
+            <span className={s.projectMeta}>02 / BEHIND THE INTERFACE</span>
+            <h3>One request, several moving parts.</h3>
+            <p>A short visual study of the layers behind a web app: the request, the service, and the data it uses.</p>
+          </div>
         </div>
         <div className={s.projectList}>
           {projects.slice(0,3).map((project,index) => <article className={s.project} key={project.slug}>
